@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Norte Grande Pharma | Alta Gama & Bienestar</title>
+    <!-- Fuentes de Lujo y de Alta Legibilidad -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. ARQUITECTURA DE VARIABLES Y ESTILOS METALIZADOS PREMIUM
+           ========================================================================== */
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #111625;
+            --bg-card-hover: #171e32;
+            --border-color: #232d42;
+            --text-light: #ffffff;
+            --text-muted: #8391a5;
+            
+            /* ACABADOS METALIZADOS CROMADOS */
+            --metal-silver: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%);
+            --metal-gold: linear-gradient(135deg, #ffe066 0%, #f5b041 50%, #b9770e 100%);
+            --metal-blue: linear-gradient(135deg, #a5f3fc 0%, #0284c7 100%);
+            --metal-purple: linear-gradient(135deg, #f3e8ff 0%, #7e22ce 100%);
+            --glass-bg: rgba(17, 22, 37, 0.85);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            font-family: 'Montserrat', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .section-padding { padding: 4rem 0; }
+
+        /* ==========================================================================
+           2. NAVEGACIÓN Y CABECERA COHESIVA
+           ========================================================================== */
+        .navbar { 
+            background-color: #030508; 
+            border-bottom: 1px solid var(--border-color); 
+            padding: 1.2rem 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            backdrop-filter: blur(10px);
+        }
+        .nav-container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .logo { 
+            font-size: 1.6rem; 
+            font-weight: 900; 
+            color: white; 
+            text-decoration: none; 
+            letter-spacing: -1px; 
+            font-family: 'Playfair Display', serif;
+        }
+        .logo span { 
+            background: var(--metal-gold); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .menu {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .menu a { 
+            color: var(--text-muted); 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 0.85rem; 
+            text-transform: uppercase;
+            transition: var(--transition); 
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        .menu a:hover, .menu a.active { 
+            color: #f5b041; 
+            background: rgba(245, 176, 65, 0.05);
+        }
+
+        /* ESTRUCTURA DE PÁGINAS DINÁMICAS (VIEWS) */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .page-view.active-view {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           3. ESTILOS DE COMPONENTES COMUNES Y METÁLICOS
+           ========================================================================== */
+        .text-metal-gold {
+            background: var(--metal-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .sub-title { 
+            font-size: 0.8rem; 
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            background: var(--metal-gold); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .section-title { font-size: 2.5rem; font-weight: 900; margin-top: 0.5rem; color: #fff; }
+
+        /* Botones Especiales */
+        .btn { 
+            display: inline-block; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            transition: var(--transition); 
+            padding: 0.8rem 1.8rem; 
+            border: none; 
+            text-decoration: none; 
+        }
+        .btn-primary { 
+            background: var(--metal-gold); 
+            color: #0a0d14; 
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2); 
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4); 
+        }
+        .btn-outline-light { 
+            border: 1px solid white; 
+            color: white; 
+            background: transparent; 
+        }
+        .btn-outline-light:hover { 
+            background: white; 
+            color: black; 
+        }
+
+        /* ==========================================================================
+           4. VISTA: INICIO (HOME) - REFORZADO CORPORATIVO
+           ========================================================================== */
+        .hero-section {
+            text-align: center;
+            padding: 6rem 1.5rem;
+            background: linear-gradient(rgba(7, 9, 14, 0.4), var(--bg-dark)), url('https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+        .hero-desc {
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2.5rem auto;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+        .grid-metrics { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 1.5rem; 
+            margin-top: -3rem; 
+            position: relative;
+            z-index: 10;
+        }
+        .metric-card { 
+            background: var(--bg-card); 
+            border: 1px solid var(--border-color); 
+            padding: 2.5rem; 
+            text-align: center; 
+            border-radius: 8px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+        }
+        .metric-card h3 { font-size: 2.8rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .metric-card p { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+
+        /* Servicios Corporativos B2B */
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem;
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            border-color: #f5b041;
+            background: var(--bg-card-hover);
+        }
+        .service-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: #fff; }
+        .service-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+        /* ==========================================================================
+           5. VISTA: CATÁLOGO DE PRODUCTOS (CON INTERACTIVIDAD TOTAL)
+           ========================================================================== */
+        .filter-wrapper { 
+            background-color: var(--bg-card); 
+            padding: 1.8rem; 
+            border-radius: 8px; 
+            border: 1px solid var(--border-color); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+        }
+        .filter-box { display: flex; gap: 1.5rem; align-items: flex-end; flex-wrap: wrap; }
+        .filter-group { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 200px; }
+        .filter-group label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; }
+        .input-field-sm { 
+            background-color: var(--bg-dark); 
+            border: 1px solid var(--border-color); 
+            color: white; 
+            padding: 0.75rem; 
+            border-radius: 4px; 
+            outline: none; 
+            font-family: inherit; 
+            font-size: 0.85rem;
+        }
+        .grid-autos { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 2.5rem; 
+        }
+        .card-auto { 
+            background-color: var(--bg-card); 
+            border: 1px solid var(--border-color); 
+            border-radius: 8px; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+            transition: var(--transition); 
+        }
+        .card-auto:hover { 
+            border-color: #d4af37; 
+            transform: translateY(-4px); 
+            box-shadow: 0 10px 25px rgba(245, 176, 65, 0.08);
+        }
+
+        /* Badges de Estado Metalizados */
+        .tag-status { 
+            position: absolute; 
+            top: 1rem; 
+            left: 1rem; 
+            color: white; 
+            padding: 0.35rem 0.8rem; 
+            font-size: 0.65rem; 
+            font-weight: 800; 
+            border-radius: 4px; 
+            z-index: 10; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5); 
+        }
+        .tag-metal-silver { background: var(--metal-silver); color: #0a0d14; }
+        .tag-metal-blue { background: var(--metal-blue); color: #0a0d14; }
+        .tag-metal-purple { background: var(--metal-purple); color: #ffffff; }
+
+        .img-zoom-container { width: 100%; height: 240px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
+        .auto-img { width: 100%; height: 100%; object-fit: contain; padding: 1.5rem; transition: transform 0.5s; }
+        .card-auto:hover .auto-img { transform: scale(1.05); }
+
+        .card-auto-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+        .categoria { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; }
+        .card-auto-body h3 { font-size: 1.15rem; font-weight: 700; margin: 0.5rem 0; color: white; line-height: 1.4; }
+        .precio-auto { font-size: 1.5rem; font-weight: 900; margin-bottom: 0.8rem; }
+        .moneda-ref { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
+        .descripcion-corta { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 1.5rem; flex: 1; }
+        .btn-open-details { background: transparent; border: none; color: #d4af37; text-align: left; font-weight: 700; font-size: 0.85rem; cursor: pointer; outline: none; padding: 0; }
+
+        /* ==========================================================================
+           6. VISTA: SECCIÓN DE RECETAS DIGITALES (INTERACTIVO FINTECH)
+           ========================================================================== */
+        .grid-prescriptions {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .upload-card {
+            background: var(--bg-card);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 4rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .upload-card:hover {
+            border-color: #f5b041;
+            background: var(--bg-card-hover);
+        }
+        .upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .form-prescription {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .input-field { 
+            width: 100%; 
+            background: rgba(0,0,0,0.3); 
+            border: 1px solid var(--border-color); 
+            padding: 1rem; 
+            border-radius: 4px; 
+            color: white; 
+            font-family: inherit; 
+            margin-bottom: 1.2rem; 
+            font-size: 0.9rem; 
+        }
+        .input-field:focus {
+            border-color: #f5b041;
+            outline: none;
+        }
+
+        /* ==========================================================================
+           7. MODAL DE FICHA TÉCNICA Y COMPONENTES
+           ========================================================================== */
+        .modal-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(4, 6, 10, 0.9); 
+            backdrop-filter: blur(6px); 
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 200; 
+            padding: 1rem; 
+        }
+        .modal-card { 
+            background: var(--bg-card); 
+            border: 1px solid var(--border-color); 
+            padding: 2.5rem 2rem; 
+            border-radius: 12px; 
+            max-width: 600px; 
+            width: 100%; 
+            position: relative; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7); 
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close-modal-btn { 
+            position: absolute; 
+            top: 0.8rem; 
+            right: 1.2rem; 
+            font-size: 2rem; 
+            color: var(--text-muted); 
+            cursor: pointer; 
+            transition: var(--transition);
+        }
+        .close-modal-btn:hover { color: white; }
+        .modal-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .modal-gallery img { width: 100%; height: 160px; object-fit: contain; background: white; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--border-color); }
+        .modal-technical-sheet { background: #0b0f17; padding: 1.2rem; border-radius: 6px; border: 1px solid var(--border-color); }
+        .tech-item { padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.85rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+        .tech-item span { color: white; font-weight: 600; }
+
+        /* ==========================================================================
+           8. BURBUJA INTELIGENTE DE INTELIGENCIA ARTIFICIAL GLOBAL
+           ========================================================================== */
+        .ai-bubble-container { 
+            position: fixed; 
+            bottom: 2rem; 
+            right: 2rem; 
+            z-index: 999; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: flex-end; 
+        }
+        .ai-bubble-trigger { 
+            background: var(--metal-gold); 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            border: none; 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative; 
+            box-shadow: 0 8px 25px rgba(245, 176, 65, 0.4); 
+            transition: transform 0.2s; 
+        }
+        .ai-bubble-trigger:hover { transform: scale(1.08); }
+        .ai-icon { font-size: 1.5rem; color: #0a0d14; }
+        .ai-badge { 
+            position: absolute; 
+            top: -2px; 
+            right: -2px; 
+            background: #ffffff; 
+            color: #000; 
+            font-size: 0.6rem; 
+            font-weight: 900; 
+            padding: 0.2rem 0.4rem; 
+            border-radius: 99px; 
+            border: 1px solid #000; 
+        }
+        .ai-chat-window { 
+            width: 340px; 
+            height: 440px; 
+            background: var(--bg-card); 
+            border: 1px solid var(--border-color); 
+            border-radius: 12px; 
+            margin-bottom: 1rem; 
+            display: none; 
+            flex-direction: column; 
+            overflow: hidden; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6); 
+            backdrop-filter: blur(10px);
+        }
+        .ai-chat-header { 
+            background: #090c12; 
+            padding: 1rem; 
+            border-bottom: 1px solid var(--border-color); 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            font-weight: 700; 
+            font-size: 0.85rem; 
+        }
+        .ai-status-dot { 
+            width: 8px; 
+            height: 8px; 
+            background: #2ecc71; 
+            border-radius: 50%; 
+            box-shadow: 0 0 8px #2ecc71; 
+        }
+        .ai-chat-body { 
+            flex: 1; 
+            padding: 1rem; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 0.8rem; 
+            font-size: 0.8rem; 
+            background: #070a0f; 
+        }
+        .ai-msg-bot { 
+            background: var(--border-color); 
+            padding: 0.7rem 0.9rem; 
+            border-radius: 8px 8px 8px 0; 
+            max-width: 85%; 
+            align-self: flex-start; 
+            color: #e2e8f0; 
+            line-height: 1.45; 
+        }
+        .ai-msg-user { 
+            background: #d4af37; 
+            color: #0a0d14; 
+            padding: 0.7rem 0.9rem; 
+            border-radius: 8px 8px 0 8px; 
+            max-width: 85%; 
+            align-self: flex-end; 
+            font-weight: 600; 
+        }
+        .ai-chat-footer { 
+            padding: 0.8rem; 
+            border-top: 1px solid var(--border-color); 
+            display: flex; 
+            gap: 0.5rem; 
+            background: var(--bg-card); 
+        }
+        .ai-chat-footer input { 
+            flex: 1; 
+            background: var(--bg-dark); 
+            border: 1px solid var(--border-color); 
+            color: white; 
+            padding: 0.6rem; 
+            border-radius: 4px; 
+            outline: none; 
+            font-size: 0.8rem; 
+            font-family: inherit; 
+        }
+        .ai-chat-footer button { 
+            background: var(--metal-gold); 
+            border: none; 
+            padding: 0 1rem; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-weight: 700; 
+        }
+
+        .footer { 
+            background: #030508; 
+            text-align: center; 
+            padding: 2.5rem 0; 
+            color: var(--text-muted); 
+            font-size: 0.8rem; 
+            margin-top: 4rem; 
+            border-top: 1px solid var(--border-color); 
+        }
+
+        /* ==========================================================================
+           9. SISTEMA DE NOTIFICACIONES FLOTANTES (PREMIUM TOASTS)
+           ========================================================================== */
+        .notification-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            pointer-events: none;
+        }
+        .toast-card {
+            background: rgba(17, 22, 37, 0.95);
+            border: 1px solid var(--border-color);
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            color: white;
+            min-width: 320px;
+            max-width: 420px;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: auto;
+            backdrop-filter: blur(8px);
+        }
+        .toast-card.toast-show {
+            transform: translateX(0);
+        }
+        .toast-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .toast-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f5b041;
+            box-shadow: 0 0 8px #f5b041;
+        }
+        .toast-body {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) { 
+            .filter-box { flex-direction: column; align-items: stretch; } 
+            .grid-prescriptions { grid-template-columns: 1fr; gap: 2rem; }
+            .ai-chat-window { width: 280px; } 
+            .notification-container { right: 1rem; left: 1rem; width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SISTEMA DE NOTIFICACIONES TOASTS -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- NAVEGACIÓN PRINCIPAL COHESIVA -->
+    <header class="navbar">
+        <div class="nav-container container">
+            <a href="#" class="logo" onclick="switchView('view-home')">NG<span>Pharma</span></a>
+            <nav class="menu">
+                <a id="nav-home" onclick="switchView('view-home')" class="active">Inicio</a>
+                <a id="nav-catalog" onclick="switchView('view-catalog')">Medicamentos & Dermo</a>
+                <a id="nav-prescriptions" onclick="switchView('view-prescriptions')">Recetas Digitales</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+       VISTA 1: INICIO (HOME)
+       ========================================================================== -->
+    <div id="view-home" class="page-view active-view">
+        <section class="hero-section">
+            <div class="container">
+                <span class="sub-title">Bienestar Corporativo e Institucional</span>
+                <h1 class="hero-title">Salud y ciencia al <br><span class="text-metal-gold">máximo nivel</span></h1>
+                <p class="hero-desc">Provisión estratégica de compuestos de alta gama, aparatología diagnóstica alemana y soluciones de logística médica en el Norte Grande Argentino.</p>
+                <button class="btn btn-primary" onclick="switchView('view-catalog')" style="margin-right: 1rem;">Ver Catálogo Inmediato</button>
+                <button class="btn btn-outline-light" onclick="switchView('view-prescriptions')">Cargar Receta Corporativa</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE MÉTRICAS -->
+        <section class="container" style="padding-bottom: 4rem;">
+            <div class="grid-metrics">
+                <div class="metric-card">
+                    <h3 class="text-metal-gold">+45.000</h3>
+                    <p>Fórmulas Despachadas</p>
+                </div>
+                <div class="metric-card">
+                    <h3 class="text-metal-gold">100%</h3>
+                    <p>Trazabilidad ANMAT</p>
+                </div>
+                <div class="metric-card">
+                    <h3 class="text-metal-gold">99.8%</h3>
+                    <p>Efectividad Logística</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS B2B -->
+        <section class="container section-padding" style="border-top: 1px solid var(--border-color);">
+            <div class="section-header">
+                <span class="sub-title">Servicios Corporativos</span>
+                <h2 class="section-title">Soluciones de Salud Integrales</h2>
+            </div>
+            <div class="grid-services">
+                <div class="service-card">
+                    <h3 class="text-metal-gold">Convenios de Flotas de Personal</h3>
+                    <p>Planes de cobertura farmacéutica corporativa con liquidación automática y descuento metalizado para colaboradores de firmas industriales.</p>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: #fff;">Soporte de Cuentas Corrientes</span>
+                </div>
+                <div class="service-card">
+                    <h3 class="text-metal-gold">Logística en Cadena de Frío</h3>
+                    <p>Despacho inmediato de vacunas y compuestos dermoestéticos sensibles bajo absoluto monitoreo térmico en tiempo real.</p>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: #fff;">Certificación de Cámara</span>
+                </div>
+                <div class="service-card">
+                    <h3 class="text-metal-gold">Peritaje Médico de Equipos</h3>
+                    <p>Soporte y provisión de equipamiento de medición y telemedicina clínica con calibración certificada de fábrica.</p>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: #fff;">Garantía de 3 años</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================================================
+       VISTA 2: CATÁLOGO DE PRODUCTOS (CON DEPOSITARIO REAL EN ARS)
+       ========================================================================== -->
+    <div id="view-catalog" class="page-view">
+        <main class="container section-padding">
+            <div class="section-header">
+                <span class="sub-title">Showroom Virtual</span>
+                <h2 class="section-title">Bienestar y Dermocosmética Selecta</h2>
+            </div>
+
+            <!-- Mapeo Avanzado de Filtros -->
+            <div class="filter-wrapper" style="margin-bottom: 3rem;">
+                <div class="filter-box">
+                    <div class="filter-group">
+                        <label>Línea / Laboratorio</label>
+                        <select id="filtro-marca" class="input-field-sm">
+                            <option value="todos">Todos los laboratorios</option>
+                            <option value="laroche">La Roche-Posay</option>
+                            <option value="vishy">Vichy</option>
+                            <option value="nutri">NutriPerformance</option>
+                            <option value="omron">Omron Medical</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Categoría</label>
+                        <select id="filtro-categoria" class="input-field-sm">
+                            <option value="todos">Todas las categorías</option>
+                            <option value="dermo">Dermocosmética de Lujo</option>
+                            <option value="suplementos">Suplementos Premium</option>
+                            <option value="dispositivos">Tecnología Médica</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Precio en ARS</label>
+                        <select id="filtro-precio" class="input-field-sm">
+                            <option value="todos">Todos los rangos</option>
+                            <option value="bajo">Hasta $55.000 ARS</option>
+                            <option value="alto">Más de $55.000 ARS</option>
+                        </select>
+                    </div>
+                    <button id="btn-limpiar" class="btn btn-outline-light" style="padding:0.6rem 1.2rem;">Limpiar</button>
+                </div>
+            </div>
+
+            <div id="sin-resultados" style="display: none; text-align: center; padding: 3rem; color: var(--text-muted);">
+                <h3>⚠️ No se encontraron medicamentos o fórmulas con estos filtros de búsqueda.</h3>
+            </div>
+
+            <!-- Grilla de Medicamentos / Productos -->
+            <div class="grid-autos" id="contenedor-stock">
+                
+                <!-- Producto 1: Sérum Pure -->
+                <article class="card-auto" data-marca="laroche" data-categoria="dermo" data-precio="bajo"
+                         data-nombre="Sérum Facial Ácido Hialurónico Pure" data-precio-full="48.500"
+                         data-foto1="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
+                         data-foto2="https://images.unsplash.com/photo-1608248597481-496100c8c836?auto=format&fit=crop&w=600&q=80"
+                         data-desc="Hidratación profunda por 48hs. Corrige líneas de expresión y restaura la barrera cutánea de forma inmediata con formulación clínica de primer nivel."
+                         data-specs='["Concentración: Ácido Hialurónico 1.5%", "Laboratorio: La Roche-Posay", "Indicación: Antiedad / Regenerador"]'>
+                    <div class="tag-status tag-metal-silver">Stock Inmediato</div>
+                    <div class="img-zoom-container">
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" class="auto-img" alt="Sérum Pure" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111625/8391a5?text=Serum+Pure'">
+                    </div>
+                    <div class="card-auto-body">
+                        <span class="categoria text-metal-gold">Dermocosmética de Lujo</span>
+                        <h3>Sérum Facial Ácido Hialurónico Pure</h3>
+                        <div class="precio-auto text-metal-gold">$ 48.500 <span class="moneda-ref">ARS</span></div>
+                        <p class="descripcion-corta">Hidratación profunda y efecto tensor inmediato. Fórmula hipoalergénica.</p>
+                        <button class="btn-open-details" onclick="verDetallesProducto(this)">Ficha Técnica & Fotos →</button>
+                    </div>
+                </article>
+
+                <!-- Producto 2: Multivitamínico Performance -->
+                <article class="card-auto" data-marca="nutri" data-categoria="suplementos" data-precio="bajo"
+                         data-nombre="Suplemento Multivitamínico Performance" data-precio-full="32.000"
+                         data-foto1="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=600&q=80"
+                         data-foto2="https://images.unsplash.com/photo-1616671276441-2f2c277b8bf4?auto=format&fit=crop&w=600&q=80"
+                         data-desc="Complejo metabólico de alto rendimiento energético. Optimiza los niveles de concentración mental, reduce el cansancio y aporta antioxidantes celulares."
+                         data-specs='["Presentación: 60 Cápsulas Blandas", "Laboratorio: NutriPerformance", "Componentes: Magnesio + Zinc + Complejo B"]'>
+                    <div class="tag-status tag-metal-purple">Alta Demanda</div>
+                    <div class="img-zoom-container">
+                        <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=600&q=80" class="auto-img" alt="Multivitamínico" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111625/8391a5?text=Multivitaminico'">
+                    </div>
+                    <div class="card-auto-body">
+                        <span class="categoria text-metal-gold">Suplementos Premium</span>
+                        <h3>Suplemento Multivitamínico Performance</h3>
+                        <div class="precio-auto text-metal-gold">$ 32.000 <span class="moneda-ref">ARS</span></div>
+                        <p class="descripcion-corta">Aporte balanceado de micronutrientes para el ritmo ejecutivo actual.</p>
+                        <button class="btn-open-details" onclick="verDetallesProducto(this)">Ficha Técnica & Fotos →</button>
+                    </div>
+                </article>
+
+                <!-- Producto 3: Tensiómetro Digital -->
+                <article class="card-auto" data-marca="omron" data-categoria="dispositivos" data-precio="alto"
+                         data-nombre="Tensiómetro Digital de Precisión Bluetooth" data-precio-full="115.000"
+                         data-foto1="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=80"
+                         data-foto2="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80"
+                         data-desc="Sincronización automatizada con tu celular. Memorias independientes para dos usuarios y validación clínica de excelencia."
+                         data-specs='["Sensor: Presión Clínica Bluetooth", "Laboratorio: Omron Medical", "Garantía: 5 años oficial"]'>
+                    <div class="tag-status tag-metal-silver">Garantía Oficial</div>
+                    <div class="img-zoom-container">
+                        <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=80" class="auto-img" alt="Tensiómetro" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111625/8391a5?text=Tensiometro+Digital'">
+                    </div>
+                    <div class="card-auto-body">
+                        <span class="categoria text-metal-gold">Tecnología Médica</span>
+                        <h3>Tensiómetro Digital de Precisión</h3>
+                        <div class="precio-auto text-metal-gold">$ 115.000 <span class="moneda-ref">ARS</span></div>
+                        <p class="descripcion-corta">Validado clínicamente para un control cardiovascular preventivo de grado médico.</p>
+                        <button class="btn-open-details" onclick="verDetallesProducto(this)">Ficha Técnica & Fotos →</button>
+                    </div>
+                </article>
+
+                <!-- Producto 4: Gold Elixir Cream -->
+                <article class="card-auto" data-marca="vishy" data-categoria="dermo" data-precio="alto"
+                         data-nombre="Tratamiento Revitalizante Gold Elixir Cream" data-precio-full="89.000"
+                         data-foto1="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80"
+                         data-foto2="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80"
+                         data-desc="Complejo celular de nutrición de lujo. Redensifica la piel cansada del estrés diario, dejando un brillo saludable metalizado."
+                         data-specs='["Fórmula: Péptidos de Cobre + Ácido Glicólico", "Laboratorio: Vichy", "Volumen: 50ml"]'>
+                    <div class="tag-status tag-metal-blue">Importado</div>
+                    <div class="img-zoom-container">
+                        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80" class="auto-img" alt="Gold Cream" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111625/8391a5?text=Gold+Cream'">
+                    </div>
+                    <div class="card-auto-body">
+                        <span class="categoria text-metal-gold">Dermocosmética de Lujo</span>
+                        <h3>Revitalizante Gold Elixir Cream</h3>
+                        <div class="precio-auto text-metal-gold">$ 89.000 <span class="moneda-ref">ARS</span></div>
+                        <p class="descripcion-corta">Crema nutritiva intensiva para restauración celular acelerada.</p>
+                        <button class="btn-open-details" onclick="verDetallesProducto(this)">Ficha Técnica & Fotos →</button>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================================================
+       VISTA 3: RECETAS DIGITALES (INTERACTIVIDAD DE COMPRA CORPORATIVA)
+       ========================================================================== -->
+    <div id="view-prescriptions" class="page-view">
+        <main class="container section-padding">
+            <div class="section-header">
+                <span class="sub-title">Mesa de Validación</span>
+                <h2 class="section-title">Carga de Receta Inteligente</h2>
+            </div>
+
+            <div class="grid-prescriptions">
+                <div>
+                    <h3 class="text-metal-gold" style="margin-bottom: 1.5rem; font-size: 1.8rem;">Procesamiento Exprés</h3>
+                    <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">Cargá tu receta médica digital, orden corporativa o planilla de obra social. Nuestro sistema inteligente escanea los códigos de barra y valida la cobertura en menos de 5 minutos.</p>
+                    <div style="background: var(--bg-card); padding: 1.5rem; border-radius: 6px; border: 1px solid var(--border-color);">
+                        <p style="font-size: 0.85rem; color: #fff;">✅ <strong>Obras Sociales autorizadas:</strong> OSDE, Medicus, Galeno, Swiss Medical y convenios de personal metalúrgico/minero.</p>
+                    </div>
+                </div>
+
+                <form class="form-prescription" onsubmit="procesarReceta(event)">
+                    <h3 style="color:#fff; margin-bottom: 1.5rem;">Validación de Trazabilidad</h3>
+                    <input type="text" placeholder="Nombre completo del afiliado" required class="input-field">
+                    <input type="text" placeholder="Número de Afiliado / Credencial" required class="input-field">
+                    
+                    <div class="upload-card" onclick="document.getElementById('file-input').click()">
+                        <div class="upload-icon">📄</div>
+                        <h4 style="margin-bottom:0.5rem; color:#fff;">Hacé clic para cargar receta</h4>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Formatos permitidos: PDF, JPG, PNG (Hasta 10MB)</p>
+                        <input type="file" id="file-input" style="display: none;" onchange="notificarCargaReceta()">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Iniciar Validación Digital</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================================================
+       MODAL DE DETALLES INTEGRADO
+       ========================================================================== -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="close-modal-btn" onclick="cerrarFichaModal()">&times;</span>
+            <h2 id="m-titulo" style="font-size:1.6rem; margin-bottom: 1.5rem; font-weight:900; color: #fff;">Producto</h2>
+            
+            <div class="modal-gallery">
+                <img id="m-img1" src="" alt="Foto Principal">
+                <img id="m-img2" src="" alt="Foto Detalle">
+            </div>
+
+            <p id="m-descripcion" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
+
+            <div class="modal-technical-sheet">
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #fff; margin-bottom: 0.5rem;">Fórmula e Información Clínica</h4>
+                <div id="m-specs-contenedor"></div>
+                <div class="tech-item" style="border:none; margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--border-color);">
+                    <strong style="color:var(--text-light); font-size:1.1rem;">Precio Digital Consumidor:</strong> 
+                    <div>
+                        <span id="m-precio" class="text-metal-gold" style="font-size:1.4rem; font-weight:900;"></span> 
+                        <span style="font-size:0.8rem; color:var(--text-muted);">ARS</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%; margin-top:1.5rem; padding:0.8rem;" onclick="notificarReserva()">Añadir a mi Canasta de Bienestar</button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       BURBUJA INTELIGENTE DE INTELIGENCIA ARTIFICIAL GLOBAL
+       ========================================================================== -->
+    <div class="ai-bubble-container">
+        <div class="ai-chat-window" id="ai-chat">
+            <div class="ai-chat-header">
+                <div class="ai-status-dot"></div>
+                <span>Pharma Intellect Bot (NG)</span>
+            </div>
+            <div class="ai-chat-body" id="ai-body-content">
+                <p class="ai-msg-bot">Hola 👋. Soy el asistente de validación e IA de NG Pharma. ¿Tenés dudas sobre las interacciones de un compuesto, stock de medicamentos o necesitás asesoramiento sobre convenios de firmas industriales?</p>
+            </div>
+            <div class="ai-chat-footer">
+                <input type="text" placeholder="Escribí tu consulta sobre dermo, precios..." id="ai-input" onkeypress="if(event.key === 'Enter') enviarMensajeIA()">
+                <button onclick="enviarMensajeIA()">➔</button>
+            </div>
+        </div>
+        <button class="ai-bubble-trigger" onclick="toggleAIChat()">
+            <span class="ai-icon">✨</span>
+            <span class="ai-badge">IA</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Norte Grande Pharma. Todas las operaciones y precios exhibidos están protegidos por trazabilidad en Pesos Argentinos (ARS).</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       10. LOGICA DE NAVEGACIÓN, FILTRADO Y CHATBOT DE IA COMPLETO
+       ========================================================================== -->
+    <script>
+        // VARIABLE GLOBAL DE ESTADO DE NAVEGACIÓN
+        let currentActiveView = 'view-home';
+
+        // SISTEMA DE NOTIFICACIONES TOASTS FLOTANTES PERSONALIZADAS
+        function showNotification(title, text, type = 'info') {
+            const container = document.getElementById('notification-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `toast-card toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-header">
+                    <span class="toast-dot"></span>
+                    <strong>${title}</strong>
+                </div>
+                <p class="toast-body">${text}</p>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Forzar un reflow antes de añadir la clase de animación
+            setTimeout(() => {
+                toast.classList.add('toast-show');
+            }, 50);
+
+            // Eliminar automáticamente la notificación después de 4 segundos
+            setTimeout(() => {
+                toast.classList.remove('toast-show');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        function switchView(viewId) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-view'));
+            // Quitar clase activa del menú
+            document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+            
+            // Mostrar la seleccionada
+            document.getElementById(viewId).classList.add('active-view');
+            currentActiveView = viewId;
+
+            // Actualizar clase del link del nav
+            if(viewId === 'view-home') document.getElementById('nav-home').classList.add('active');
+            if(viewId === 'view-catalog') document.getElementById('nav-catalog').classList.add('active');
+            if(viewId === 'view-prescriptions') document.getElementById('nav-prescriptions').classList.add('active');
+
+            // Actualizar saludo contextual del chatbot de IA según la sección visitada
+            const aiBody = document.getElementById('ai-body-content');
+            const botMsg = document.createElement('p');
+            botMsg.className = 'ai-msg-bot';
+
+            if(viewId === 'view-catalog') {
+                botMsg.innerText = "Veo que estás revisando nuestro Showroom de productos en ARS. Podés filtrar por laboratorios para agilizar tu búsqueda. ¿Buscás algo de Dermocosmética o Aparatología?";
+                aiBody.appendChild(botMsg);
+                aiBody.scrollTop = aiBody.scrollHeight;
+            } else if(viewId === 'view-prescriptions') {
+                botMsg.innerText = "Ingresaste a la Mesa de Validación. Podés cargar un archivo JPG, PNG o PDF. ¿Querés que simulemos la aprobación de tu obra social o convenio de empresa?";
+                aiBody.appendChild(botMsg);
+                aiBody.scrollTop = aiBody.scrollHeight;
+            }
+        }
+
+        // LÓGICA DE FILTRADO MULTI-PARAMÉTRICO DEL CATÁLOGO
+        document.addEventListener('DOMContentLoaded', () => {
+            const filtroMarca = document.getElementById('filtro-marca');
+            const filtroCategoria = document.getElementById('filtro-categoria');
+            const filtroPrecio = document.getElementById('filtro-precio');
+            const btnLimpiar = document.getElementById('btn-limpiar');
+            const contenedorSinResultados = document.getElementById('sin-resultados');
+            const tarjetas = document.querySelectorAll('.card-auto');
+
+            function realizarFiltros() {
+                const marcaSel = filtroMarca.value;
+                const catSel = filtroCategoria.value;
+                const precioSel = filtroPrecio.value;
+                
+                let visibles = 0;
+
+                tarjetas.forEach(t => {
+                    const tMarca = t.getAttribute('data-marca');
+                    const tCat = t.getAttribute('data-categoria');
+                    const tPrecio = t.getAttribute('data-precio');
+
+                    const coincideMarca = (marcaSel === 'todos' || tMarca === marcaSel);
+                    const coincideCat = (catSel === 'todos' || tCat === catSel);
+                    const coincidePrecio = (precioSel === 'todos' || tPrecio === precioSel);
+
+                    if(coincideMarca && coincideCat && coincidePrecio) {
+                        t.style.display = 'flex';
+                        visibles++;
+                    } else {
+                        t.style.display = 'none';
+                    }
+                });
+
+                contenedorSinResultados.style.display = (visibles === 0) ? 'block' : 'none';
+            }
+
+            if(filtroMarca) filtroMarca.addEventListener('change', realizarFiltros);
+            if(filtroCategoria) filtroCategoria.addEventListener('change', realizarFiltros);
+            if(filtroPrecio) filtroPrecio.addEventListener('change', realizarFiltros);
+
+            if(btnLimpiar) {
+                btnLimpiar.addEventListener('click', () => {
+                    filtroMarca.value = 'todos';
+                    filtroCategoria.value = 'todos';
+                    filtroPrecio.value = 'todos';
+                    realizarFiltros();
+                });
+            }
+        });
+
+        // CONTROL DE VENTANA MODAL FLOTANTE (Con soporte de Ficha de Datos)
+        function verDetallesProducto(element) {
+            const card = element.closest('.card-auto');
+            
+            const nombre = card.getAttribute('data-nombre');
+            const precio = card.getAttribute('data-precio-full');
+            const foto1 = card.getAttribute('data-foto1');
+            const foto2 = card.getAttribute('data-foto2');
+            const desc = card.getAttribute('data-desc');
+            const specs = JSON.parse(card.getAttribute('data-specs'));
+
+            document.getElementById('m-titulo').innerText = nombre;
+            document.getElementById('m-descripcion').innerText = desc;
+            document.getElementById('m-precio').innerText = "$ " + precio;
+            document.getElementById('m-img1').src = foto1;
+            document.getElementById('m-img2').src = foto2;
+
+            // Población limpia del panel técnico
+            const containerSpecs = document.getElementById('m-specs-contenedor');
+            containerSpecs.innerHTML = "";
+            specs.forEach(s => {
+                const parts = s.split(':');
+                const techItem = document.createElement('div');
+                techItem.className = 'tech-item';
+                techItem.innerHTML = `<strong>${parts[0]}:</strong> <span>${parts[1]}</span>`;
+                containerSpecs.appendChild(techItem);
+            });
+
+            document.getElementById('custom-modal').style.display = 'flex';
+        }
+
+        function cerrarFichaModal() {
+            document.getElementById('custom-modal').style.display = 'none';
+        }
+
+        // CONTROL DE ACCIÓN DE VALIDACIÓN DE RECETAS
+        function procesarReceta(e) {
+            e.preventDefault();
+            showNotification(
+                'Trazabilidad Autorizada',
+                'Su cobertura de obra social o convenio corporativo fue validada con éxito en la Red Federal. Se reservó su beneficio.',
+                'success'
+            );
+        }
+
+        function notificarCargaReceta() {
+            showNotification(
+                'Archivo Recibido',
+                'La receta digital fue cargada con éxito. Nuestro escáner de códigos de barras inició el proceso de lectura.',
+                'success'
+            );
+        }
+
+        function notificarReserva() {
+            cerrarFichaModal();
+            showNotification(
+                'Reserva Registrada',
+                'El compuesto ha sido reservado y derivado al sector de despacho prioritario en el Norte Grande Argentino.',
+                'success'
+            );
+        }
+
+        // LÓGICA DE LA BURBUJA CHATBOT CON IA
+        function toggleAIChat() {
+            const chat = document.getElementById('ai-chat');
+            chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function enviarMensajeIA() {
+            const input = document.getElementById('ai-input');
+            const body = document.getElementById('ai-body-content');
+            const texto = input.value.trim();
+
+            if(texto === "") return;
+
+            // Añadir mensaje del usuario en pantalla
+            const userPara = document.createElement('p');
+            userPara.className = 'ai-msg-user';
+            userPara.innerText = texto;
+            body.appendChild(userPara);
+
+            input.value = "";
+            body.scrollTop = body.scrollHeight;
+
+            const consulta = texto.toLowerCase();
+
+            // Simular respuesta del Bot predictivo según contexto
+            setTimeout(() => {
+                const botPara = document.createElement('p');
+                botPara.className = 'ai-msg-bot';
+
+                if(consulta.includes('precio') || consulta.includes('cuanto') || consulta.includes('ars')) {
+                    botPara.innerText = "Todos nuestros precios están listados de forma transparente en pesos argentinos (ARS) con impuestos incluidos. Para cotizaciones de flotas de empresas de gran volumen, disponemos de cuentas corporativas con descuento de hasta el 15%.";
+                } else if(consulta.includes('receta') || consulta.includes('osde') || consulta.includes('galeno')) {
+                    botPara.innerText = "¡Validamos coberturas al instante! Podés subir una foto de tu receta digital en la pestaña 'Recetas Digitales' del menú superior y nuestro bot la auditará con tu credencial.";
+                } else if(consulta.includes('serum') || consulta.includes('dermo') || consulta.includes('vichy')) {
+                    botPara.innerText = "Nuestros productos de dermoestética (como La Roche-Posay y Vichy) están certificados y se almacenan estrictamente bajo cadena de frío en la cámara de Salta Capital para asegurar la frescura de los activos.";
+                } else {
+                    botPara.innerText = "Excelente consulta. Estoy procesando tu requerimiento en base al vademécum nacional y las directivas vigentes de ANMAT. ¿Querés que coordinemos un envío urgente a tu empresa o domicilio?";
+                }
+
+                body.appendChild(botPara);
+                body.scrollTop = body.scrollHeight;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
